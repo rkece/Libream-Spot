@@ -1,0 +1,69 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: spot-backend
+  config:
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:.env[.properties]
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/spot}
+    username: ${POSTGRES_USER:spot}
+    password: ${POSTGRES_PASSWORD:spot_dev_password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+spot:
+  scan:
+    default-timeout-seconds: ${SPOT_SCAN_TIMEOUT_SECONDS:45}
+    max-timeout-seconds: 180
+    post-load-wait-ms: 2500
+    max-concurrent-scans: 4
+    user-agent: "SpotDiagnostics/0.1 (Playwright Chromium)"
+  ssrf:
+    protection-enabled: ${SPOT_SSRF_PROTECTION_ENABLED:true}
+    allow-local-dev-urls: ${SPOT_ALLOW_LOCAL_URLS:true}
+  security:
+    dev-bypass: ${SPOT_SECURITY_DEV_BYPASS:true}
+    seed-default-user: true
+    default-user-email: ${SPOT_DEFAULT_USER_EMAIL:local@spot.dev}
+    default-user-password: ${SPOT_DEFAULT_USER_PASSWORD:spot-local-dev}
+    jwt-secret: ${SPOT_JWT_SECRET:spot-dev-only-change-this-secret-key-at-least-32-bytes-long}
+    jwt-expiration-ms: ${SPOT_JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins:
+      - "http://localhost:5173"
+      - "http://127.0.0.1:5173"
+      - "app://."
+  ai:
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-3.8-flash}
+      base-url: "https://generativelanguage.googleapis.com/v1beta"
+      max-retries: 3
+      initial-backoff-ms: 1000
+      request-timeout-seconds: 30
+      max-findings-in-prompt: 20
+      max-evidence-chars: 600
+
+logging:
+  level:
+    root: INFO
+    com.spot: INFO
+    org.hibernate.SQL: WARN

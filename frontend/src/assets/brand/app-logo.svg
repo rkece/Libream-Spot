@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="spotGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#0F131B" stroke="url(#spotGrad)" stroke-width="5"/>
+  <circle cx="64" cy="64" r="28" stroke="url(#spotGrad)" stroke-width="6" stroke-dasharray="10 6"/>
+  <circle cx="64" cy="64" r="12" fill="url(#spotGrad)"/>
+  <circle cx="92" cy="36" r="6" fill="#22D3EE"/>
+</svg>

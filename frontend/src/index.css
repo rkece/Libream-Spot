@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #FAF7F2;
+    color: #1F1A17;
+    font-family: "Outfit", system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #D6C9BB #FAF7F2;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #FAF7F2;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #D6C9BB;
+    border-radius: 9999px;
+    border: 2px solid #FAF7F2;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-sand bg-surface shadow-warm;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-terracotta px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-terracotta-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-sand bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-red-300 bg-red-50 px-3.5 py-2 text-sm font-medium text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-sand bg-surface px-3.5 py-2 text-sm text-ink placeholder-ink-subtle outline-none transition focus:border-terracotta focus:ring-2 focus:ring-terracotta/20;
+  }
+}
+
+/* Clean React Flow overrides for Warm Cream + Terracotta theme */
+.react-flow__attribution {
+  display: none !important;
+}
+.react-flow__controls {
+  border: 1px solid #E8DFD5 !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(31, 26, 23, 0.08) !important;
+}
+.react-flow__controls-button {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E8DFD5 !important;
+  color: #1F1A17 !important;
+}
+.react-flow__controls-button:hover {
+  background: #F3ECE4 !important;
+}
